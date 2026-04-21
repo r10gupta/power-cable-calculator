@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    @apply font-sans bg-slate-950 text-slate-100 antialiased;
+    background: linear-gradient(135deg, #0a0f1e 0%, #0d1a3a 50%, #0a1628 100%);
+    min-height: 100vh;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-800/40;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-nokia-blue/60 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-nokia-blue;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-slate-900/70 backdrop-blur-xl border border-slate-700/50 rounded-2xl;
+    box-shadow: 0 4px 32px rgba(18,65,145,0.15), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .glass-card-light {
+    @apply bg-slate-800/50 backdrop-blur-lg border border-slate-700/40 rounded-xl;
+  }
+  .nokia-btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm
+           bg-nokia-blue text-white transition-all duration-200
+           hover:bg-nokia-blue-light hover:shadow-nokia active:scale-[0.97] disabled:opacity-50 
+           disabled:cursor-not-allowed disabled:hover:bg-nokia-blue disabled:hover:shadow-none;
+  }
+  .nokia-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium text-sm
+           text-slate-300 border border-slate-700/60 transition-all duration-200
+           hover:bg-slate-800/60 hover:border-slate-600 hover:text-white active:scale-[0.97];
+  }
+  .nokia-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm
+           bg-red-600/20 text-red-400 border border-red-500/30 transition-all duration-200
+           hover:bg-red-600/30 hover:text-red-300 active:scale-[0.97];
+  }
+  .form-label {
+    @apply block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wide;
+  }
+  .form-input {
+    @apply w-full bg-slate-800/60 border border-slate-700/60 rounded-lg px-3 py-2.5 text-sm text-slate-100
+           placeholder-slate-500 transition-all duration-200 outline-none
+           focus:border-nokia-blue focus:ring-2 focus:ring-nokia-blue/20 focus:bg-slate-800/80;
+  }
+  .form-input.error {
+    @apply border-red-500/70 focus:border-red-500 focus:ring-red-500/20;
+  }
+  .form-select {
+    @apply form-input cursor-pointer appearance-none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    padding-right: 36px;
+  }
+  .form-error {
+    @apply text-red-400 text-xs mt-1 flex items-center gap-1;
+  }
+  .result-value {
+    @apply text-2xl font-bold text-white;
+  }
+  .result-label {
+    @apply text-xs text-slate-400 font-medium mt-0.5;
+  }
+  .section-title {
+    @apply text-sm font-bold text-slate-300 uppercase tracking-widest;
+  }
+  .divider {
+    @apply border-slate-700/50 my-4;
+  }
+  .badge-success {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold 
+           bg-green-500/15 text-green-400 border border-green-500/20;
+  }
+  .badge-warning {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold 
+           bg-amber-500/15 text-amber-400 border border-amber-500/20;
+  }
+  .badge-danger {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold 
+           bg-red-500/15 text-red-400 border border-red-500/20;
+  }
+  .table-header {
+    @apply bg-nokia-blue/20 text-nokia-cyan text-xs font-bold uppercase tracking-wider px-3 py-2.5 text-right;
+  }
+  .table-header-left {
+    @apply table-header text-left;
+  }
+  .table-cell {
+    @apply px-3 py-2 text-sm text-right text-slate-300 border-b border-slate-800/60;
+  }
+  .table-cell-left {
+    @apply table-cell text-left font-medium text-slate-200;
+  }
+  .vd-cell-pass {
+    @apply text-center text-xs font-medium py-1.5 px-1 bg-green-500/10 text-green-400 rounded;
+  }
+  .vd-cell-fail {
+    @apply text-center text-xs font-medium py-1.5 px-1 bg-red-500/10 text-red-400 rounded;
+  }
+  .highlight-section {
+    background: linear-gradient(135deg, rgba(18,65,145,0.25), rgba(0,184,241,0.08));
+    @apply border border-nokia-blue/30 rounded-2xl p-4;
+  }
+}
+
+/* Scrollbar for tables */
+.table-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+/* Animation utilities */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+.animate-slide-in {
+  animation: slideIn 0.35s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Nokia gradient header */
+.nokia-gradient {
+  background: linear-gradient(135deg, #124191 0%, #0d2e6a 40%, #00b8f1 100%);
+}
+
+/* Glowing border effect */
+.glow-border {
+  box-shadow: 0 0 0 1px rgba(18,65,145,0.5), 0 0 20px rgba(18,65,145,0.2);
+}
+
+/* Table row hover */
+.tr-hover {
+  @apply transition-colors duration-150 hover:bg-nokia-blue/10 cursor-pointer;
+}
